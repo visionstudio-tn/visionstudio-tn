@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vision Studio — Professional Websites for Modern Businesses</title>
+<meta name="description" content="Professional website design and development for businesses. Modern, responsive and conversion-focused websites built around your brand.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#12151A; --paper:#FBFAF6; --paper-2:#F1EEE4; --text:#22262B; --muted:#6C6A61;
+  --line:#E3DFD2; --accent:#0E7A5F; --accent-ink:#0A4E3D; --accent-soft:#E3F1EB;
+  --gold:#C89B4A; --gold-soft:#F6ECD8;
+  --radius:10px; --maxw:1180px;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:inherit;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+section{padding:100px 0}
+h1,h2,h3{font-weight:700;letter-spacing:-0.02em;line-height:1.12;color:var(--ink)}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:19px}
+.eyebrow{font-size:13px;color:var(--accent);font-weight:600;margin-bottom:10px}
+.lead{color:var(--muted);font-size:17px;max-width:560px;margin-top:14px}
+.center{text-align:center;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:8px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1), background .2s ease, border-color .2s ease, box-shadow .2s ease}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-primary:hover{background:var(--accent-ink);transform:translateY(-2px);box-shadow:0 14px 26px -12px rgba(10,78,61,.45)}
+.btn-outline{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-outline:hover{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 10px 20px -14px rgba(20,20,15,.3)}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{background:var(--accent-ink);transform:translateY(-2px);box-shadow:0 14px 26px -12px rgba(10,78,61,.5)}
+.btn-wa{background:var(--accent);color:#fff}
+.btn-wa:hover{background:var(--accent-ink);transform:translateY(-2px)}
+
+/* NAV */
+header{position:sticky;top:0;z-index:50;background:rgba(251,250,247,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);transition:padding .2s ease}
+nav.wrap{display:flex;align-items:center;justify-content:space-between;padding-top:20px;padding-bottom:20px;transition:padding .2s ease}
+header.compact nav.wrap{padding-top:12px;padding-bottom:12px}
+.logo{font-size:20px;font-weight:800;letter-spacing:-0.01em;color:var(--ink)}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:32px;align-items:center}
+.nav-links a{font-size:14.5px;font-weight:500;color:var(--text);opacity:.85;position:relative;padding-bottom:3px}
+.nav-links a:after{content:"";position:absolute;left:0;bottom:0;width:0;height:1.5px;background:var(--accent);transition:width .25s ease}
+.nav-links a:hover{opacity:1}
+.nav-links a:hover:after{width:100%}
+.nav-cta{display:flex;align-items:center;gap:14px}
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:6px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;transition:.2s}
+.mobile-menu{display:none;flex-direction:column;gap:2px;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 28px 20px}
+.mobile-menu a{padding:12px 0;font-size:15px;border-bottom:1px solid var(--line)}
+.mobile-menu.open{display:flex}
+
+/* HERO */
+.hero{padding:88px 0 90px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;top:-220px;right:-160px;width:640px;height:640px;border-radius:50%;
+  background:radial-gradient(circle,rgba(14,122,95,.14) 0%,rgba(14,122,95,0) 70%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.hero h1,.hero .lead,.hero-actions,.trust-line{animation:fadeUp .7s cubic-bezier(.2,.8,.2,1) both}
+.hero .lead{animation-delay:.08s}
+.hero-actions{animation-delay:.16s}
+.hero .trust-line{animation-delay:.24s}
+.hero .mock{animation:fadeUp .8s cubic-bezier(.2,.8,.2,1) .1s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(34px,4.6vw,56px)}
+.hero-actions{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.trust-line{margin-top:26px;font-size:13px;color:var(--muted);font-weight:500;letter-spacing:.02em}
+.mock{position:relative}
+.browser{border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 24px 60px -30px rgba(20,20,15,.35);overflow:hidden}
+.browser-bar{display:flex;align-items:center;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--paper-2)}
+.browser-bar .dot{width:9px;height:9px;border-radius:50%;background:#D9D5C9}
+.browser-body{padding:26px}
+.b-line{height:10px;border-radius:4px;background:var(--paper-2)}
+.b-title{height:18px;width:65%;border-radius:4px;background:var(--ink);opacity:.9;margin-bottom:14px}
+.b-sub{height:9px;width:85%;background:var(--line);margin-bottom:8px;border-radius:3px}
+.b-block{height:120px;border-radius:8px;background:var(--accent-soft);margin:18px 0}
+.b-btn{height:34px;width:130px;border-radius:6px;background:var(--accent);margin-top:6px}
+.float-card{position:absolute;background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 13px;font-size:12.5px;font-weight:600;box-shadow:0 12px 28px -14px rgba(20,20,15,.3);display:flex;align-items:center;gap:7px}
+.float-card .dot2{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.float-card.c1{top:-18px;left:-22px;animation:bob 4.5s ease-in-out infinite}
+.float-card.c2{bottom:64px;right:-26px;animation:bob 4.5s ease-in-out infinite 1.2s}
+.float-card.c3{bottom:-16px;left:18%;animation:bob 4.5s ease-in-out infinite 2.4s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media (prefers-reduced-motion: reduce){.float-card{animation:none!important}}
+
+/* TRUST STRIP */
+.trust{padding:50px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trust .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.trust-label{font-size:14px;color:var(--muted);font-weight:600;white-space:nowrap}
+.trust-tags{display:flex;flex-wrap:wrap;gap:12px 28px}
+.trust-tags span{font-size:14.5px;color:var(--text);font-weight:600;opacity:.75}
+
+/* SERVICES */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+.card{border:1px solid var(--line);border-radius:var(--radius);padding:30px;background:#fff;transition:border-color .15s ease}
+.card:hover{border-color:var(--ink)}
+.icon{width:38px;height:38px;border-radius:8px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.icon svg{width:19px;height:19px;stroke:var(--accent-ink)}
+.card p{color:var(--muted);font-size:14.5px;margin-top:8px}
+.card .more{display:inline-block;margin-top:16px;font-size:13.5px;font-weight:600;color:var(--accent-ink)}
+
+/* WHY */
+.why .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:60px;align-items:center}
+.benefit{display:flex;gap:18px;padding:22px 0;border-top:1px solid var(--line)}
+.benefit:last-child{border-bottom:1px solid var(--line)}
+.b-num{font-size:13px;font-weight:700;color:var(--accent-ink);width:26px;flex-shrink:0;padding-top:2px}
+.benefit h3{font-size:16.5px;margin-bottom:6px}
+.benefit p{color:var(--muted);font-size:14.5px}
+
+/* PORTFOLIO */
+.pf-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:48px}
+.pf-grid .pf-item:nth-child(5){grid-column:1/-1}
+.pf-card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, border-color .25s ease}
+.pf-card:hover{transform:translateY(-5px);box-shadow:0 26px 48px -24px rgba(14,122,95,.28);border-color:var(--accent)}
+.pf-thumb{height:190px;background:linear-gradient(135deg,var(--paper-2),#fff);position:relative;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);overflow:hidden}
+.pf-thumb .pf-mock{width:70%;height:60%;border:1px solid var(--line);border-radius:6px;background:#fff;padding:10px;transition:transform .3s ease}
+.pf-card:hover .pf-mock{transform:scale(1.05)}
+.pf-thumb .pf-mock .l1{height:8px;width:55%;background:var(--ink);opacity:.85;border-radius:2px;margin-bottom:8px}
+.pf-thumb .pf-mock .l2{height:5px;width:80%;background:var(--line);border-radius:2px;margin-bottom:5px}
+.pf-thumb .pf-mock .l3{height:5px;width:70%;background:var(--line);border-radius:2px}
+.pf-tag{position:absolute;top:12px;left:12px;font-size:11px;font-weight:700;background:var(--ink);color:#fff;padding:4px 9px;border-radius:20px}
+.pf-body{padding:22px}
+.pf-cat{font-size:12.5px;color:var(--accent-ink);font-weight:600;margin-bottom:6px}
+.pf-body p{color:var(--muted);font-size:14px;margin-top:8px}
+.pf-view{display:inline-block;margin-top:14px;font-size:13.5px;font-weight:600}
+
+/* PROCESS */
+.proc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px}
+.proc{padding-top:20px;border-top:2px solid var(--ink)}
+.proc .num{font-size:13px;font-weight:700;color:var(--accent-ink);margin-bottom:10px}
+.proc p{color:var(--muted);font-size:14px;margin-top:8px}
+
+/* PRICING */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px;align-items:start}
+.plan{border:1px solid var(--line);border-radius:var(--radius);padding:34px 28px;background:#fff}
+.plan.hi{border-color:var(--ink);background:var(--ink);color:#fff;transform:scale(1.03);box-shadow:0 30px 60px -28px rgba(10,20,15,.5);position:relative}
+.plan.hi .plan-desc,.plan.hi li{color:#D8D6CF}
+.plan-name{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--accent)}
+.plan.hi .plan-name{color:var(--gold)}
+.plan-price{font-size:26px;font-weight:800;margin:14px 0 6px}
+.plan-desc{color:var(--muted);font-size:14px;margin-bottom:20px}
+.plan ul{margin:22px 0;display:flex;flex-direction:column;gap:11px}
+.plan li{font-size:14px;padding-left:20px;position:relative;color:var(--text)}
+.plan li:before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.plan.hi li:before{background:#7FBFA6}
+.plan .btn{width:100%;justify-content:center;margin-top:6px}
+
+/* ABOUT */
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.about-tags span{font-size:13px;font-weight:600;padding:8px 14px;border:1px solid var(--line);border-radius:20px;color:var(--text)}
+
+/* FAQ */
+.faq-list{max-width:760px;margin:48px auto 0}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:22px 0;font-size:16px;font-weight:600;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.faq-q .plus{font-size:20px;color:var(--accent-ink);transition:transform .2s ease;flex-shrink:0}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .25s ease}
+.faq-a p{color:var(--muted);font-size:14.5px;padding-bottom:20px;max-width:640px}
+
+/* CONTACT */
+.contact{background:var(--paper-2)}
+.contact .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:60px}
+.contact-info{padding-top:6px}
+.contact-info h2{margin-bottom:12px}
+.ch-list{margin-top:30px;display:flex;flex-direction:column;gap:14px}
+.ch-list a{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:8px}
+.ch-list a:hover{border-color:var(--ink)}
+form{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+label{font-size:13px;font-weight:600;color:var(--text)}
+input,select,textarea{border:1px solid var(--line);border-radius:7px;padding:11px 13px;font-size:14.5px;font-family:inherit;background:#fff;color:var(--text)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+textarea{resize:vertical;min-height:90px}
+form .btn{width:100%;justify-content:center;margin-top:6px}
+.form-note{font-size:12.5px;color:var(--muted);margin-top:12px;text-align:center}
+.form-success{display:none;text-align:center;padding:40px 20px}
+.form-success.show{display:block}
+.form-success h3{margin-bottom:8px}
+.form-success p{color:var(--muted);font-size:14px}
+
+/* FOOTER */
+footer{background:var(--ink);color:#D8D6CF;padding:70px 0 30px}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+.foot-logo{font-size:19px;font-weight:800;color:#fff;margin-bottom:10px}
+footer .tag{font-size:14px;color:#9C9A92;max-width:240px}
+footer h4{font-size:13px;color:#fff;margin-bottom:16px;font-weight:600}
+footer ul li{margin-bottom:10px}
+footer ul a{font-size:14px;color:#B4B2AA}
+footer ul a:hover{color:#fff}
+.foot-bottom{margin-top:60px;padding-top:24px;border-top:1px solid #2A2E31;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:#8C8A82}
+.foot-bottom a{color:#8C8A82}
+.foot-bottom a:hover{color:#fff}
+
+/* WA floating */
+.wa-float{position:fixed;bottom:22px;right:22px;z-index:40;padding:13px 18px;border-radius:30px;box-shadow:0 14px 30px -12px rgba(14,122,95,.5);font-size:14px;padding-bottom:calc(13px + env(safe-area-inset-bottom,0px));animation:pulseWa 2.6s ease-in-out infinite}
+@keyframes pulseWa{0%,100%{box-shadow:0 14px 30px -12px rgba(14,122,95,.5)}50%{box-shadow:0 14px 34px -8px rgba(14,122,95,.75)}}
+@media (prefers-reduced-motion: reduce){.wa-float{animation:none}}
+
+/* SCROLL PROGRESS */
+.scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--gold));z-index:60;width:0%;transition:width .1s linear}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(20,20,15,.55);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.modal-bg.open{display:flex}
+.modal{background:#fff;border-radius:14px;max-width:640px;width:100%;max-height:85vh;overflow:auto;padding:36px}
+.modal-close{float:right;background:none;border:none;font-size:20px;cursor:pointer;color:var(--muted)}
+.modal h3{font-size:24px;margin-bottom:4px}
+.modal .m-meta{font-size:13px;color:var(--accent-ink);font-weight:600;margin-bottom:20px}
+.modal h4{font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);margin:20px 0 6px}
+.modal p{font-size:14.5px;color:var(--text)}
+.modal ul{margin-top:6px}
+.modal ul li{font-size:14px;padding-left:16px;position:relative;margin-bottom:5px}
+.modal ul li:before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease, transform .5s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* RESPONSIVE */
+@media (max-width:1024px){
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .proc-grid{grid-template-columns:repeat(2,1fr)}
+  .price-grid{grid-template-columns:1fr}
+  .plan.hi{transform:none}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .mock{order:-1;max-width:420px;margin:0 auto 20px}
+  .why .wrap,.about .wrap,.contact .wrap{grid-template-columns:1fr}
+  .nav-links,.nav-cta .btn-outline{display:none}
+  .hamburger{display:block}
+  section{padding:70px 0}
+}
+@media (max-width:640px){
+  .svc-grid,.pf-grid,.proc-grid{grid-template-columns:1fr}
+  .pf-grid .pf-item:nth-child(5){grid-column:auto}
+  .frow{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .trust .wrap{flex-direction:column;align-items:flex-start}
+}
+
+/* ===== FLOU / VERRE DÉPOLI (supprimer ce bloc pour annuler) ===== */
+body{background:
+  radial-gradient(520px circle at 8% 12%,rgba(14,122,95,.22),transparent 70%),
+  radial-gradient(560px circle at 92% 38%,rgba(200,155,74,.22),transparent 70%),
+  radial-gradient(600px circle at 20% 78%,rgba(14,122,95,.18),transparent 70%),
+  var(--paper) fixed}
+header{background:rgba(251,250,247,.55);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border-bottom-color:rgba(255,255,255,.6)}
+.card,.pf-card,.plan:not(.hi),.browser,.float-card,form,.ch-list a{
+  background:rgba(255,255,255,.5);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);
+  border-color:rgba(255,255,255,.75);box-shadow:0 18px 40px -26px rgba(20,20,15,.35)}
+.contact{background:rgba(241,238,228,.55)}
+.modal-bg{background:rgba(20,20,15,.35);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.modal{background:rgba(255,255,255,.88)}
+</style>
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header id="siteHeader">
+  <nav class="wrap">
+    <a href="#home" class="logo">Vision<span>Studio</span></a>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-outline">Get a Free Consultation</a>
+      <button class="hamburger" id="hamBtn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#process">Process</a>
+    <a href="#about">About</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <h1>Your business deserves a better website.</h1>
+      <p class="lead">Modern websites designed to make your business look professional, earn trust and turn visitors into customers.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Get a Free Consultation</a>
+        <a href="#work" class="btn btn-outline">View Our Work</a>
+      </div>
+      <p class="trust-line">Web Design • Development • Responsive • SEO-Ready</p>
+    </div>
+    <div class="mock">
+      <div class="float-card c1"><span class="dot2"></span>Mobile Responsive</div>
+      <div class="float-card c2"><span class="dot2"></span>Fast Loading</div>
+      <div class="float-card c3"><span class="dot2"></span>Modern Design</div>
+      <div class="browser">
+        <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="browser-body">
+          <div class="b-title"></div>
+          <div class="b-sub"></div>
+          <div class="b-sub" style="width:60%"></div>
+          <div class="b-block"></div>
+          <div class="b-btn"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap">
+    <span class="trust-label">Designed for modern businesses</span>
+    <div class="trust-tags">
+      <span>Restaurants</span><span>Hotels</span><span>Fashion</span><span>Beauty</span><span>Real Estate</span><span>Local Businesses</span>
+    </div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <h2>Everything you need to build your online presence</h2>
+    <p class="lead">From a simple business website to a complete online experience, we create solutions tailored to your goals.</p>
+    <div class="svc-grid">
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></div><h3>Business Websites</h3><p>Professional websites designed to present your business clearly and make a strong first impression.</p><a class="more" href="#contact">Learn more →</a></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div><h3>Landing Pages</h3><p>High-converting landing pages designed for campaigns, products, services and specific offers.</p><a class="more" href="#contact">Learn more →</a></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M2 3h2l2.6 12.4a2 2 0 002 1.6h8.8a2 2 0 002-1.6L21 7H6"/></svg></div><h3>E-Commerce</h3><p>Modern online stores designed to showcase products and make online shopping simple.</p><a class="more" href="#contact">Learn more →</a></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 12a9 9 0 1 1 3 6.7"/><path d="M3 18v-5h5"/></svg></div><h3>Website Redesign</h3><p>Transform an outdated website into a modern, responsive and professional digital experience.</p><a class="more" href="#contact">Learn more →</a></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3>Mobile Optimization</h3><p>Make sure your website looks and works beautifully across phones, tablets and desktops.</p><a class="more" href="#contact">Learn more →</a></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1-1.6 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.5 1h.1a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></div><h3>Maintenance &amp; Support</h3><p>Keep your website updated, secure and running smoothly after launch.</p><a class="more" href="#contact">Learn more →</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="why" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="mock" style="position:static">
+      <div class="browser">
+        <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="browser-body">
+          <div class="b-title" style="width:45%"></div>
+          <div class="b-block" style="height:90px"></div>
+          <div class="b-sub"></div><div class="b-sub" style="width:70%"></div>
+          <div class="b-btn"></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h2>More than just a website</h2>
+      <div class="benefit reveal"><span class="b-num">01</span><div><h3>Professional first impression</h3><p>Your website is often the first interaction customers have with your business. Make it count.</p></div></div>
+      <div class="benefit reveal"><span class="b-num">02</span><div><h3>Built for mobile</h3><p>Most customers browse from their phones. Your website should look perfect on every screen.</p></div></div>
+      <div class="benefit reveal"><span class="b-num">03</span><div><h3>Simple customer journey</h3><p>Clear navigation and strong calls-to-action help visitors quickly find what they need.</p></div></div>
+      <div class="benefit reveal"><span class="b-num">04</span><div><h3>Built around your business</h3><p>Every website is customized around your brand, audience and objectives.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <h2>Selected work</h2>
+    <p class="lead">A selection of websites created for different industries and business goals.</p>
+    <div class="pf-grid" id="pfGrid">
+      <div class="pf-item pf-card reveal" data-p="0"><div class="pf-thumb"><span class="pf-tag">Concept Project</span><div class="pf-mock"><div class="l1"></div><div class="l2"></div><div class="l3"></div></div></div><div class="pf-body"><span class="pf-cat">Bakery / Food</span><h3>Pâtisserie Madeleine &amp; Proust</h3><p>A warm, editorial-style site built to showcase seasonal pastries and drive in-store visits.</p><span class="pf-view">View project →</span></div></div>
+      <div class="pf-item pf-card reveal" data-p="1"><div class="pf-thumb"><span class="pf-tag">Concept Project</span><div class="pf-mock"><div class="l1"></div><div class="l2"></div><div class="l3"></div></div></div><div class="pf-body"><span class="pf-cat">Fashion / Streetwear</span><h3>Final Choice</h3><p>A bold, image-led layout designed to highlight collections and support online drops.</p><span class="pf-view">View project →</span></div></div>
+      <div class="pf-item pf-card reveal" data-p="2"><div class="pf-thumb"><span class="pf-tag">Concept Project</span><div class="pf-mock"><div class="l1"></div><div class="l2"></div><div class="l3"></div></div></div><div class="pf-body"><span class="pf-cat">Café / Restaurant / Lounge</span><h3>Dar Lassaut</h3><p>An atmospheric site pairing menu highlights with reservation and location details.</p><span class="pf-view">View project →</span></div></div>
+      <div class="pf-item pf-card reveal" data-p="3"><div class="pf-thumb"><span class="pf-tag">Concept Project</span><div class="pf-mock"><div class="l1"></div><div class="l2"></div><div class="l3"></div></div></div><div class="pf-body"><span class="pf-cat">Hospitality</span><h3>Hotel Experience</h3><p>A calm, image-forward site built around rooms, amenities and direct booking enquiries.</p><span class="pf-view">View project →</span></div></div>
+      <div class="pf-item pf-card reveal" data-p="4"><div class="pf-thumb"><span class="pf-tag">Concept Project</span><div class="pf-mock"><div class="l1"></div><div class="l2"></div><div class="l3"></div></div></div><div class="pf-body"><span class="pf-cat">Business Website</span><h3>Local Business Concept</h3><p>A clear, trustworthy one-page template built for local service businesses.</p><span class="pf-view">View project →</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="process" style="background:var(--paper-2)">
+  <div class="wrap">
+    <h2>From idea to launch</h2>
+    <div class="proc-grid">
+      <div class="proc reveal"><div class="num">01 · Discover</div><p>We learn about your business, your customers and what you want your website to achieve.</p></div>
+      <div class="proc reveal"><div class="num">02 · Design</div><p>We create a visual direction and structure designed around your brand.</p></div>
+      <div class="proc reveal"><div class="num">03 · Build</div><p>We develop the website and make sure it works smoothly across devices.</p></div>
+      <div class="proc reveal"><div class="num">04 · Launch</div><p>After testing and final adjustments, we publish your website and help you get started.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2>Choose the right solution for your business</h2>
+    <div class="price-grid">
+      <div class="plan reveal">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price">Custom Quote</div>
+        <p class="plan-desc">For small businesses that need a professional online presence.</p>
+        <ul>
+          <li>One-page website</li><li>Responsive design</li><li>WhatsApp integration</li>
+          <li>Contact information</li><li>Google Maps</li><li>Basic SEO structure</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Request a Quote</a>
+      </div>
+      <div class="plan hi reveal">
+        <div class="plan-name">Business</div>
+        <div class="plan-price">Custom Quote</div>
+        <p class="plan-desc">For businesses that need a complete professional website.</p>
+        <ul>
+          <li>Multi-page website</li><li>Custom design</li><li>Contact forms</li>
+          <li>WhatsApp integration</li><li>Google Maps</li><li>Social media integration</li>
+          <li>Basic SEO</li><li>Deployment</li>
+        </ul>
+        <a href="#contact" class="btn btn-accent">Request a Quote</a>
+      </div>
+      <div class="plan reveal">
+        <div class="plan-name">Premium</div>
+        <div class="plan-price">Custom Quote</div>
+        <p class="plan-desc">For businesses requiring advanced functionality.</p>
+        <ul>
+          <li>Custom website</li><li>Advanced sections</li><li>Online catalogue or booking</li>
+          <li>Advanced integrations</li><li>Performance optimization</li><li>Ongoing support options</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Let's Talk</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div>
+      <h2>Building better websites for modern businesses</h2>
+      <p class="lead">We are a modern web design and development studio focused on helping businesses create a stronger online presence. We combine thoughtful design, modern development tools and business-focused thinking to create websites that are professional, responsive and easy to use.</p>
+      <div class="about-tags">
+        <span>Web Design</span><span>Development</span><span>Responsive Design</span><span>Business Strategy</span><span>Ongoing Support</span>
+      </div>
+    </div>
+    <div class="mock" style="position:static">
+      <div class="browser">
+        <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="browser-body"><div class="b-title" style="width:55%"></div><div class="b-sub"></div><div class="b-block" style="height:100px"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2 class="center" style="max-width:600px">Frequently asked questions</h2>
+    <div class="faq-list">
+      <div class="faq-item"><button class="faq-q">How long does it take to build a website?<span class="plus">+</span></button><div class="faq-a"><p>Depending on the size and functionality, most projects can be completed within an agreed timeframe after the requirements and content are confirmed.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Do you build websites for small businesses?<span class="plus">+</span></button><div class="faq-a"><p>Yes. We work with businesses of different sizes and tailor each project to the business's needs.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Will my website work on mobile?<span class="plus">+</span></button><div class="faq-a"><p>Yes. Every website is designed to be responsive across phones, tablets and desktop devices.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Can you redesign my existing website?<span class="plus">+</span></button><div class="faq-a"><p>Yes. We can modernize the design, improve usability and optimize the experience across devices.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Can I update my website later?<span class="plus">+</span></button><div class="faq-a"><p>Yes. Depending on the technology used, we can provide an appropriate editing or maintenance solution.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Do you provide hosting and domain setup?<span class="plus">+</span></button><div class="faq-a"><p>Yes, hosting and domain setup can be included depending on the project package.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Can I see a demo before starting?<span class="plus">+</span></button><div class="faq-a"><p>Yes. Contact us and we can discuss your business and, when appropriate, prepare a concept or demo.</p></div></div>
+      <div class="faq-item"><button class="faq-q">How do I get started?<span class="plus">+</span></button><div class="faq-a"><p>Contact us through WhatsApp, email or the contact form. We'll discuss your business, requirements and the best solution for you.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-info">
+      <h2>Ready to build your website?</h2>
+      <p class="lead">Tell us about your business and what you need. Let's create something professional together.</p>
+      <div class="ch-list">
+        <a href="https://wa.me/21625329426" target="_blank" rel="noopener">💬 WhatsApp — Chat With Us</a>
+        <a href="mailto:rayeng056@gmail.com">✉️ rayeng056@gmail.com</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener">📷 @vergestudio</a>
+      </div>
+    </div>
+    <div>
+      <form id="contactForm">
+        <div class="frow">
+          <div class="field"><label>Full Name</label><input type="text" required></div>
+          <div class="field"><label>Business Name</label><input type="text" required></div>
+        </div>
+        <div class="frow">
+          <div class="field"><label>Email</label><input type="email" required></div>
+          <div class="field"><label>Phone / WhatsApp</label><input type="tel" required></div>
+        </div>
+        <div class="frow">
+          <div class="field"><label>Business Type</label><input type="text" placeholder="e.g. Restaurant, Retail, Services"></div>
+          <div class="field"><label>Website Needed</label>
+            <select><option>New Website</option><option>Redesign</option><option>Landing Page</option><option>E-Commerce</option></select>
+          </div>
+        </div>
+        <div class="field full" style="margin-bottom:16px">
+          <label>Budget Range</label>
+          <select><option>Not sure yet</option><option>Under 1,500 TND</option><option>1,500–4,000 TND</option><option>4,000 TND+</option></select>
+        </div>
+        <div class="field full" style="margin-bottom:6px">
+          <label>Message</label>
+          <textarea placeholder="Tell us about your business and goals"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send Request</button>
+        <p class="form-note">We usually respond within one business day.</p>
+      </form>
+      <div class="form-success" id="formSuccess">
+        <h3>Thanks — your request was sent.</h3>
+        <p>We'll get back to you shortly. Prefer a faster reply? Message us on WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">Vision Studio</div>
+        <p class="tag">Modern websites for ambitious businesses.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul><li><a href="#home">Home</a></li><li><a href="#services">Services</a></li><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul><li><a href="#services">Business Websites</a></li><li><a href="#services">Landing Pages</a></li><li><a href="#services">E-commerce</a></li><li><a href="#services">Redesign</a></li><li><a href="#services">Maintenance</a></li></ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul><li><a href="https://wa.me/21625329426" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:rayeng056@gmail.com">Email</a></li><li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Vision Studio. All rights reserved.</span>
+      <span><a href="#">Privacy Policy</a> · <a href="#">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/21625329426" target="_blank" rel="noopener" class="wa-float btn btn-wa">💬 WhatsApp</a>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+// header compact on scroll + scroll progress bar
+const header = document.getElementById('siteHeader');
+const progress = document.getElementById('scrollProgress');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('compact', window.scrollY > 30);
+  const h = document.documentElement;
+  const pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+  progress.style.width = pct + '%';
+});
+
+// stagger reveal animations within each grid/group
+document.querySelectorAll('.svc-grid, .pf-grid, .proc-grid, .price-grid').forEach(group => {
+  group.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i * 0.08) + 's'; });
+});
+
+// mobile menu
+const hamBtn = document.getElementById('hamBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+hamBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+// reveal on scroll
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// FAQ accordion
+document.querySelectorAll('.faq-item').forEach(item => {
+  const q = item.querySelector('.faq-q');
+  const a = item.querySelector('.faq-a');
+  q.addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(o => { o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight = null; });
+    if (!isOpen) { item.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
+  });
+});
+
+// Contact form
+document.getElementById('contactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  this.style.display = 'none';
+  document.getElementById('formSuccess').classList.add('show');
+});
+
+// Portfolio modal
+const projects = [
+  {name:"Pâtisserie Madeleine & Proust", cat:"Bakery / Food · Concept Project", challenge:"The bakery had no online presence, making it hard for new customers to discover the menu or find the location.", solution:"A warm, editorial one-page site presenting the menu, story and visiting information clearly.", design:"Soft, food-forward visuals paired with clean typography and generous whitespace to let the products stand out.", features:["Responsive design","Contact form","WhatsApp integration","Google Maps","Social media integration","SEO-ready structure"]},
+  {name:"Final Choice", cat:"Fashion / Streetwear · Concept Project", challenge:"An emerging streetwear label needed a site that matched the boldness of its collections.", solution:"An image-led layout structured around collection drops and direct social engagement.", design:"High-contrast typography and full-width imagery for a confident, current feel.", features:["Responsive design","WhatsApp integration","Social media integration","Fast-loading pages","SEO-ready structure"]},
+  {name:"Dar Lassaut", cat:"Café / Restaurant / Lounge · Concept Project", challenge:"The venue needed a digital presence that captured its atmosphere and simplified reservations.", solution:"A moody, atmospheric site pairing menu highlights with a clear reservation path.", design:"Rich imagery, dark accents and unhurried pacing to reflect the lounge experience.", features:["Responsive design","Contact forms","WhatsApp integration","Google Maps","Fast-loading pages"]},
+  {name:"Hotel Experience", cat:"Hospitality · Concept Project", challenge:"Guests needed an easy way to explore rooms and amenities before making a direct enquiry.", solution:"A calm, image-forward layout organized around rooms, amenities and enquiries.", design:"Generous imagery and a restrained palette to convey comfort and quality.", features:["Responsive design","Contact forms","Google Maps","Social media integration","SEO-ready structure"]},
+  {name:"Local Business Concept", cat:"Business Website · Concept Project", challenge:"Many local businesses lack a simple, trustworthy site that presents services clearly.", solution:"A clear one-page template covering services, contact details and location.", design:"A neutral, professional system built to adapt to different local business types.", features:["Responsive design","WhatsApp integration","Google Maps","Basic SEO structure","Fast-loading pages"]}
+];
+const modalBg = document.getElementById('modalBg');
+const modalContent = document.getElementById('modalContent');
+document.querySelectorAll('.pf-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const p = projects[card.dataset.p];
+    modalContent.innerHTML = `<h3>${p.name}</h3><div class="m-meta">${p.cat}</div>
+      <h4>Challenge</h4><p>${p.challenge}</p>
+      <h4>Solution</h4><p>${p.solution}</p>
+      <h4>Design</h4><p>${p.design}</p>
+      <h4>Features</h4><ul>${p.features.map(f=>`<li>${f}</li>`).join('')}</ul>`;
+    modalBg.classList.add('open');
+  });
+});
+document.getElementById('modalClose').addEventListener('click', () => modalBg.classList.remove('open'));
+modalBg.addEventListener('click', e => { if (e.target === modalBg) modalBg.classList.remove('open'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') modalBg.classList.remove('open'); });
+</script>
+</body>
+</html>
